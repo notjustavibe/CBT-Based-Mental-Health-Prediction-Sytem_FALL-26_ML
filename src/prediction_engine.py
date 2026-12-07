@@ -1,13 +1,3 @@
-"""
-MindCheck prediction engine (Step 5).
-
-Turns a person's 1-5 slider answers into the 19 clues the models understand,
-asks both trained models for a risk level, and builds the full
-"Cognitive Behavioral Report" (domain scores, advice, helplines).
-
-This file is written by notebooks/05_prediction_engine.ipynb so the notebook
-shows every line of it, and later notebooks can simply import it.
-"""
 import datetime
 import numpy as np
 
@@ -102,15 +92,11 @@ PAKISTAN_HELPLINE_NUMBERS = [
 ]
 
 def convert_1_to_5_into_0_to_1(slider_value):
-    """
-    Turns a 1-5 slider rating into a clean 0.0 to 1.0 number.
-    """
+    """Turns a 1-5 slider rating into a clean 0.0 to 1.0 number."""
     return (float(slider_value) - 1.0) / 4.0
 
 def convert_1_to_5_into_score_out_of_10(slider_value):
-    """
-    Turns a 1-5 rating into a 0 to 10 scoreboard number.
-    """
+    """Turns a 1-5 rating into a 0 to 10 scoreboard number."""
     return round(((float(slider_value) - 1.0) / 4.0) * 10.0, 1)
 
 def pick_domain_risk_bucket(raw_1_to_5_score):
@@ -120,9 +106,7 @@ def pick_domain_risk_bucket(raw_1_to_5_score):
     return 3
 
 def turn_user_answers_into_19_clues(user_answers, gender_code, age_code):
-    """
-    Takes the user's simple form answers and calculates the 19 clues for our model.
-    """
+    #Takes the user's simple form answers and calculates the 19 clues for our model.
     depression_level   = int(user_answers['depression'])
     anxiety_level      = int(user_answers['anxiety'])
     isolation_level    = int(user_answers['isolation'])
@@ -137,7 +121,7 @@ def turn_user_answers_into_19_clues(user_answers, gender_code, age_code):
     days_indoors_choice= int(user_answers['days_indoors_q'])
     job_category       = int(user_answers['occupation'])
 
-    # Converting 1-5 sliders to 0.0-1.0 decimals
+    # Convert 1-5 sliders to 0.0-1.0 decimals
     dep_01  = convert_1_to_5_into_0_to_1(depression_level)
     anx_01  = convert_1_to_5_into_0_to_1(anxiety_level)
     pres_01 = convert_1_to_5_into_0_to_1(work_pressure)
@@ -161,7 +145,7 @@ def turn_user_answers_into_19_clues(user_answers, gender_code, age_code):
     mood_swings      = float(mood_swing_choice - 1)
     days_indoors     = float(days_indoors_choice - 1)
 
-    # 4 Combinational Clues
+    # 4 Combo Clues
     stress_coping = growing_stress * coping_struggles
     mood_social   = mood_swings    * social_weakness
     indoor_stress = days_indoors   * growing_stress
@@ -176,11 +160,11 @@ def turn_user_answers_into_19_clues(user_answers, gender_code, age_code):
     ]], dtype=float)
 
 def create_full_patient_report(user_answers, rf_package, logistic_package):
-    """This uses both Logistic Regression and Random Forest to evaluate a user's answers!
+    #Uses BOTH Logistic Regression and Random Forest to evaluate a user's answers
 
-    rf_package / logistic_package are the dictionaries saved in the .pkl files
-
-    """
+    # rf_package / logistic_package are the dictionaries saved in the .pkl files
+    # (they hold the trained "model" and its test "accuracy").
+    
     smart_random_forest_model = rf_package["model"]
     simple_logistic_model     = logistic_package["model"]
     gender_to_num = {'Male': 0, 'Female': 1, 'Other': 2}
@@ -197,14 +181,14 @@ def create_full_patient_report(user_answers, rf_package, logistic_package):
         age_to_num.get(person_age, 1)
     )
 
-
+    # 1. Ask the Winning Random Forest Model
     winning_risk_number = int(smart_random_forest_model.predict(patient_19_clues)[0])
     forest_probabilities = smart_random_forest_model.predict_proba(patient_19_clues)[0].tolist()
 
-
+    # 2. Also check what the Simple Logistic Regression Model would have guessed!
     logistic_risk_number = int(simple_logistic_model.predict(patient_19_clues)[0])
 
-
+    # Calculate 4 Easy Life Domain Scores
     emotional_avg = (int(user_answers['depression']) + int(user_answers['anxiety'])) / 2.0
     social_avg    = (int(user_answers['isolation']) + (6 - int(user_answers['social_relationships']))) / 2.0
     stress_avg    = (int(user_answers['academic_pressure']) + int(user_answers['financial_concerns']) + (6 - int(user_answers['study_satisfaction']))) / 3.0
@@ -231,7 +215,7 @@ def create_full_patient_report(user_answers, rf_package, logistic_package):
         }
 
     country_help_text = COUNTRY_HELPLINE_BOOK.get(person_country, COUNTRY_HELPLINE_BOOK['Other'])
-    action_tips = list(OVERALL_ADVICE_LIST[winning_risk_number]) + [f" {person_country} resource: {country_help_text}"]
+    action_tips = list(OVERALL_ADVICE_LIST[winning_risk_number]) + [f"📍 {person_country} resource: {country_help_text}"]
 
     today_str = f"{datetime.datetime.now().day} {datetime.datetime.now().strftime('%B %Y')}"
     return {
