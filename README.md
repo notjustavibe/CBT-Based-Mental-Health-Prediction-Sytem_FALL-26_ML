@@ -99,6 +99,39 @@ Please read these before interpreting the accuracy figures.
 
 Python, Jupyter, NumPy, pandas, scikit-learn, joblib, matplotlib, seaborn, ipywidgets, SQLite
 
+## Repo Structure
+CBT-Based-Mental-Health-Prediction-Sytem_FALL-26_ML/
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── mindcheck.db                      # SQLite (users + saved reports)
+├── MindCheck_A_Machine_Learning_..._System.docx
+├── Project Proposal (Mindcheck)/
+│   └── Project Proposal - MindCheck (...).pdf
+├── data/
+│   ├── raw/        survey.csv, Mental_Health_Dataset.csv.gz
+│   ├── interim/    global_survey_sample.csv
+│   └── processed/  complete_survey_table.csv, train_test_split.npz, baseline_metrics.json
+├── models/
+│   ├── logistic_regression_model.pkl
+│   ├── random_forest_model.pkl       # ~8 MB
+│   └── model.pkl                     # copy of the random forest
+├── notebooks/
+│   ├── Step1_Setup_and_Imports/
+│   ├── Step2_Load_Datasets_and_CSV/
+│   ├── Step3_Feature_Engineering/
+│   ├── Step4_Models_and_Prediction_Engine/
+│   │   ├── Baseline_Models/
+│   │   ├── Random_Forest/
+│   │   └── Prediction_Engine/
+│   ├── Step6_Database/
+│   ├── Step7_Interactive_CBT_Report/
+│   ├── Step8_History_Viewer/
+│   └── Step9_Complete_Pipeline_Notebook/
+└── src/
+    ├── prediction_engine.py          # risk labels, advice text, report logic
+    └── db.py                         # SQLite helpers
+
 ## Data Sources
 
 - Open Sourcing Mental Illness (OSMI), Mental Health in Tech Survey (`survey.csv`), via the Kaggle notebook by ekim01: https://www.kaggle.com/code/ekim01/predictors-of-mental-health-illness?select=survey.csv
