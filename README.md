@@ -4,7 +4,9 @@ An interactive machine learning pipeline that screens self-reported stress, anxi
 
 > **Important:** MindCheck is an educational screening project. It is not a diagnostic tool and does not replace a qualified mental health professional. If you or someone you know is in crisis, contact local emergency services or a helpline immediately.
 
-> Check Out the Live WebApp: `https://cbt-based-mental-health-prediction-system.streamlit.app`
+---
+
+- Check Out the Live WebApp: https://cbt-based-mental-health-prediction-system.streamlit.app
 
 ## Features
 
