@@ -101,6 +101,8 @@ Python, Jupyter, NumPy, pandas, scikit-learn, joblib, matplotlib, seaborn, ipywi
 
 ## Repo Structure
 
+```
+
 CBT-Based-Mental-Health-Prediction-Sytem_FALL-26_ML/
 ├── README.md
 ├── LICENSE
@@ -133,6 +135,7 @@ CBT-Based-Mental-Health-Prediction-Sytem_FALL-26_ML/
     ├── prediction_engine.py          # risk labels, advice text, report logic
     └── db.py                         # SQLite helpers
 
+```
 ---
 
 ## Data Sources
