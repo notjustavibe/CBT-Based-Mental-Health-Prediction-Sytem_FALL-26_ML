@@ -1,6 +1,6 @@
-# Step 5 — SQLite Database
+# Step 6 — SQLite Database
 
-**Notebook:** [`06_database.ipynb`](06_database.ipynb) · **Part 7 of 9** of the MindCheck pipeline
+**Notebook:** [`06_database.ipynb`](06_database.ipynb) · **Part 6 of 9** of the MindCheck pipeline
 
 ## What this step does
 Creates a local SQLite database (`mindcheck.db`) and a demo user so every report can be saved and looked up later.
