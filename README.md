@@ -100,6 +100,7 @@ Please read these before interpreting the accuracy figures.
 Python, Jupyter, NumPy, pandas, scikit-learn, joblib, matplotlib, seaborn, ipywidgets, SQLite
 
 ## Repo Structure
+
 CBT-Based-Mental-Health-Prediction-Sytem_FALL-26_ML/
 ├── README.md
 ├── LICENSE
@@ -131,6 +132,8 @@ CBT-Based-Mental-Health-Prediction-Sytem_FALL-26_ML/
 └── src/
     ├── prediction_engine.py          # risk labels, advice text, report logic
     └── db.py                         # SQLite helpers
+
+---
 
 ## Data Sources
 
