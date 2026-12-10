@@ -437,7 +437,7 @@ def info_page():
 3. **Modelling.** Linear Regression (rounded), Logistic Regression and Random Forest
    (100 trees, maximum depth 20) are trained on the same stratified 80/20 split.
 4. **Evaluation.** Accuracy, confusion matrices and per-class classification reports on a held-out
-   test set of 8,015 rows.
+   test set of 2,411 rows.
 5. **Reporting.** The Random Forest prediction is combined with four domain scores (Emotional Health,
    Social Wellbeing, Stress Resilience, Future Outlook) to build the final report.
 """
@@ -447,7 +447,7 @@ def info_page():
             st.subheader("Model Performance")
             st.dataframe(
                 [
-                    {"Model": "Linear Regression (rounded)", "Test accuracy": "81.66%"},
+                    {"Model": "Linear Regression (rounded)", "Test accuracy": "92.58%"},
                     {"Model": "Logistic Regression", "Test accuracy": f"{logistic_package.get('accuracy')}%"},
                     {"Model": "Random Forest (deployed model)", "Test accuracy": f"{rf_package.get('accuracy')}%"},
                 ],

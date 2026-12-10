@@ -12,7 +12,7 @@ Splits the data into study and exam sets, then trains two simple models as a bas
 | **Produces** | `models/logistic_regression_model.pkl`, `data/processed/train_test_split.npz`, `data/processed/baseline_metrics.json`. |
 
 ## How it works
-- `train_test_split`: 80% train / 20% test, `stratify` keeps class balance, `random_state=42`. With 40,072 rows that is 32,057 train and 8,015 test.
+- `train_test_split`: 80% train / 20% test, `stratify` keeps class balance, `random_state=42`. With 12,053 rows that is 9,642 train and 2,411 test.
 - Linear Regression predicts a decimal, which is rounded and clipped to 0–3.
 - Logistic Regression is a proper classifier (`max_iter=1000`).
 - Accuracy is measured on the hidden test set and the logistic model is saved with `joblib`.

@@ -74,20 +74,20 @@ columns = package["columns"]   # the 19 feature names, in order
 
 ## Results
 
-Reported on the held-out test set (8,015 rows) in the notebook:
+Reported on the held-out test set (2,411 rows) in the notebook:
 
 | Model | Accuracy |
 |---|---|
-| Linear Regression (rounded) | 81.66% |
-| Logistic Regression | 84.17% |
-| Random Forest | 97.16% |
+| Linear Regression (rounded) | 92.58% |
+| Logistic Regression | 95.31% |
+| Random Forest | 91.37% |
 
 ## Limitations
 
 Please read these before interpreting the accuracy figures.
 
 - **Labels are rule-derived, not clinical.** Risk levels come from hand-written scoring formulas applied to the same answers used as model inputs, so the models largely learn to reproduce those formulas. Accuracy measures agreement with the rules, not clinical detection.
-- **Possible data leakage.** The smaller dataset is repeated eight times before the train and test split, so duplicate rows can appear in both sets and inflate test accuracy. A fairer approach is to split first and oversample only the training data.
+- **Repeated training rows.** Duplicate rows are removed before the train and test split, and only the training set is repeated three times, so the test set contains unique rows the models have not seen. Repeating the training set adds no new information.
 - **Training and live inputs differ.** The live questionnaire maps 1 to 5 sliders to features using fixed weights that were not calibrated against the training data, and some training features use default values.
 - **Dataset bias.** Neither dataset is specific to Pakistan, and the tech-worker survey covers one profession and region.
 - **Helplines can change.** Verify the numbers listed in the notebook before relying on them.

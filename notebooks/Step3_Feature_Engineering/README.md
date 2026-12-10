@@ -15,7 +15,7 @@ Turns text answers ("Never", "Sometimes", "Yes") into numbers, builds extra comb
 - **Part A/B:** each survey's answers are mapped to numbers (e.g. Never=0.0 … Often=1.0).
 - **15 basic clues + 4 combo clues = 19 features.** Combo clues multiply two clues, e.g. `indoor_stress = days_indoors × growing_stress`.
 - **`risk_level`** is built from a points formula and cut into 0 Normal, 1 Mild, 2 Moderate, 3 Severe.
-- **Part D:** the small tech survey is repeated 8 times, then joined to the global sample (1,259 × 8 + 30,000 = 40,072 rows).
+- **Part D:** the two tables are joined and duplicate rows are removed (12,053 unique rows).
 
 ## Key ideas to explain
 - Encoding categorical answers as numbers.
